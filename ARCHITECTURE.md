@@ -93,7 +93,7 @@ sequenceDiagram
 
 ---
 
-## 4. Database Schema (PostgreSQL 16 + Alembic `0001`–`0004`)
+## 4. Database Schema (PostgreSQL 16 + Alembic `0001`–`0005`)
 
 ```mermaid
 erDiagram
@@ -107,7 +107,7 @@ erDiagram
 2. **`conversation_turns`**: `id` (PK), `call_id` (FK CASCADE), `turn_index`, `speaker`, `raw_text` (restricted), `normalized_text`, `redacted_text` (default serving & LLM copy), `start_ms`, `end_ms`. Unique `(call_id, turn_index)`.
 3. **`pii_redactions`**: `id` (PK), `call_id` (FK CASCADE), `turn_index`, `entity_type`, `char_start`, `char_end`, `placeholder`, `created_at`. Records redaction metadata without storing raw PII strings.
 4. **`violations`**: `id` (UUID PK), `call_id` (FK CASCADE), `evaluation_run_id` (UUID), `policy_id`, `policy_version`, `category`, `severity`, `turn_index`, `speaker`, `evidence_quote`, `evidence_char_start`, `evidence_char_end`, `explanation`, `reasoning_summary`, `detection_method`, `verification_status`, `confidence` (`NUMERIC(4,3)`), `is_active` (prior runs archived to `false`, never deleted), `detected_at`.
-5. **`audit_logs`**: `id` (PK), `call_id` (FK non-cascading), `evaluation_run_id` (UUID), `stage`, `event_type`, `actor`, `details_json`, `created_at`. Protected at application/ORM level via SQLAlchemy `before_update` and `before_delete` listeners rejecting mutations.
+5. **`audit_logs`**: `id` (PK), `call_id` (FK non-cascading in ORM), `evaluation_run_id` (UUID), `stage`, `event_type`, `actor`, `details_json`, `created_at`. Append-only immutability is enforced at **both** the ORM layer (`before_update`/`before_delete` hooks) and database engine level via migration `0005_audit_immutability_trigger` (`REVOKE UPDATE, DELETE ... FROM PUBLIC` + PostgreSQL `prevent_audit_log_mutation()` trigger / SQLite `BEFORE UPDATE` & `BEFORE DELETE` abort triggers).
 
 *(Note: Separate relational `policy_bundles` / `alerts` tables and Redis/Celery queues from early design exploration are not present in the current v1 schema; policy versions and checksums are pinned directly per evaluation from YAML bundles.)*
 

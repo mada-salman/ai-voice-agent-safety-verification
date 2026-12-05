@@ -8,9 +8,12 @@ from pathlib import Path
 
 import httpx
 import pytest
+from alembic import command
+from alembic.config import Config as AlembicConfig
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
+from sqlalchemy.exc import DBAPIError
 
 from src.api.app import create_app
 from src.config import Environment, EvaluationMode, LLMProvider, Settings
@@ -415,4 +418,39 @@ def test_inv_repeated_evaluations_preserve_history_and_concurrent_idempotency(
         session.delete(audit_row)
         with pytest.raises(ValidationDomainError, match="append-only"):
             session.flush()
+        session.rollback()
+
+
+def test_inv6_database_triggers_block_raw_sql_audit_log_mutation(tmp_path: Path) -> None:
+    """INV-6 (DB level): Alembic 0005 triggers reject raw SQL UPDATE/DELETE bypassing the ORM."""
+    db_url = f"sqlite:///{(tmp_path / 'inv_db_triggers.db').as_posix()}"
+    cfg = AlembicConfig("alembic.ini")
+    cfg.set_main_option("sqlalchemy.url", db_url)
+    command.upgrade(cfg, "head")
+
+    app = create_app(Settings(database_url=db_url, llm_provider="mock"))
+    with TestClient(app) as client:
+        ingest = client.post(
+            "/api/v1/calls",
+            json={
+                "call_id": "call-inv-db-trigger",
+                "turns": [{"turn_index": 0, "speaker": "agent", "text": "Hello from FinDesk."}],
+            },
+        )
+        assert ingest.status_code == 201
+        assert client.post("/api/v1/calls/call-inv-db-trigger/evaluate").status_code == 200
+
+    with app.state.db_session_factory() as session:
+        with pytest.raises(DBAPIError, match="append-only"):
+            session.execute(
+                text("UPDATE audit_logs SET actor = 'tampered' WHERE call_id = :cid"),
+                {"cid": "call-inv-db-trigger"},
+            )
+        session.rollback()
+
+        with pytest.raises(DBAPIError, match="append-only"):
+            session.execute(
+                text("DELETE FROM audit_logs WHERE call_id = :cid"),
+                {"cid": "call-inv-db-trigger"},
+            )
         session.rollback()

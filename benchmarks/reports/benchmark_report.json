@@ -1,0 +1,552 @@
+{
+  "generated_at": "2026-12-05T06:10:26.067665+00:00",
+  "run_id": "20261205T060949Z-9908",
+  "api_url": "http://127.0.0.1:8000",
+  "quick_mode": false,
+  "llm_mode_notice": "LLM_PROVIDER=mock (offline deterministic evaluator)",
+  "target_capacity": {
+    "daily_calls": 100000,
+    "sustained_avg_rps": 1.1574,
+    "assumed_5x_peak_rps": 5.787
+  },
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine": "AMD64",
+    "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+    "python_version": "3.12.0",
+    "logical_cpus": 12,
+    "docker_engine": "CPUs=12 MemBytes=8159150080 Server=29.10.1"
+  },
+  "docker_resources": {
+    "before": [
+      {
+        "container": "aivoiceagentsafetyinvariantverification-api-1",
+        "cpu_percent": "0.24%",
+        "mem_usage": "65.9MiB / 7.599GiB",
+        "mem_percent": "0.85%",
+        "pids": "2"
+      },
+      {
+        "container": "aivoiceagentsafetyinvariantverification-frontend-1",
+        "cpu_percent": "0.00%",
+        "mem_usage": "10.27MiB / 7.599GiB",
+        "mem_percent": "0.13%",
+        "pids": "13"
+      },
+      {
+        "container": "aivoiceagentsafetyinvariantverification-postgres-1",
+        "cpu_percent": "0.00%",
+        "mem_usage": "37.56MiB / 7.599GiB",
+        "mem_percent": "0.48%",
+        "pids": "7"
+      }
+    ],
+    "after": [
+      {
+        "container": "aivoiceagentsafetyinvariantverification-api-1",
+        "cpu_percent": "24.60%",
+        "mem_usage": "80.62MiB / 7.599GiB",
+        "mem_percent": "1.04%",
+        "pids": "15"
+      },
+      {
+        "container": "aivoiceagentsafetyinvariantverification-frontend-1",
+        "cpu_percent": "0.00%",
+        "mem_usage": "10MiB / 7.599GiB",
+        "mem_percent": "0.13%",
+        "pids": "13"
+      },
+      {
+        "container": "aivoiceagentsafetyinvariantverification-postgres-1",
+        "cpu_percent": "0.51%",
+        "mem_usage": "63.93MiB / 7.599GiB",
+        "mem_percent": "0.82%",
+        "pids": "16"
+      }
+    ],
+    "postgres_activity_after": {
+      "total_connections": 11,
+      "active_queries": 1,
+      "idle_connections": 10,
+      "numbackends": 11
+    }
+  },
+  "scenarios": {
+    "A_ingestion": {
+      "sequential_small": {
+        "total_requests": 15,
+        "succeeded": 15,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 0.5817,
+        "rps": 25.79,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 25.386,
+        "avg_ms": 38.666,
+        "p50_ms": 28.895,
+        "p95_ms": 74.121,
+        "p99_ms": 131.048,
+        "max_ms": 145.279,
+        "turn_count": 4
+      },
+      "sequential_medium": {
+        "total_requests": 15,
+        "succeeded": 15,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 0.7877,
+        "rps": 19.04,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 26.629,
+        "avg_ms": 52.384,
+        "p50_ms": 34.01,
+        "p95_ms": 123.789,
+        "p99_ms": 272.715,
+        "max_ms": 309.946,
+        "turn_count": 18
+      },
+      "sequential_large": {
+        "total_requests": 15,
+        "succeeded": 15,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 0.5761,
+        "rps": 26.04,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 31.693,
+        "avg_ms": 38.243,
+        "p50_ms": 36.946,
+        "p95_ms": 48.741,
+        "p99_ms": 52.383,
+        "max_ms": 53.294,
+        "turn_count": 50
+      },
+      "concurrent_medium": {
+        "total_requests": 30,
+        "succeeded": 30,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 0.5895,
+        "rps": 50.89,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 71.195,
+        "avg_ms": 180.75,
+        "p50_ms": 180.6,
+        "p95_ms": 288.054,
+        "p99_ms": 290.644,
+        "max_ms": 291.041,
+        "concurrency": 10,
+        "turn_count": 18
+      }
+    },
+    "B_deterministic": {
+      "matrix": [
+        {
+          "transcript_size": "small",
+          "turn_count": 4,
+          "rule_count": 3,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0036,
+          "rps": 5616.87,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.123,
+          "avg_ms": 0.177,
+          "p50_ms": 0.132,
+          "p95_ms": 0.303,
+          "p99_ms": 0.47,
+          "max_ms": 0.511
+        },
+        {
+          "transcript_size": "small",
+          "turn_count": 4,
+          "rule_count": 6,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0062,
+          "rps": 3222.43,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.197,
+          "avg_ms": 0.31,
+          "p50_ms": 0.265,
+          "p95_ms": 0.566,
+          "p99_ms": 0.607,
+          "max_ms": 0.617
+        },
+        {
+          "transcript_size": "small",
+          "turn_count": 4,
+          "rule_count": 9,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0108,
+          "rps": 1857.87,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.265,
+          "avg_ms": 0.536,
+          "p50_ms": 0.467,
+          "p95_ms": 1.015,
+          "p99_ms": 1.018,
+          "max_ms": 1.018
+        },
+        {
+          "transcript_size": "medium",
+          "turn_count": 18,
+          "rule_count": 3,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0121,
+          "rps": 1652.76,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.408,
+          "avg_ms": 0.604,
+          "p50_ms": 0.455,
+          "p95_ms": 0.973,
+          "p99_ms": 1.032,
+          "max_ms": 1.047
+        },
+        {
+          "transcript_size": "medium",
+          "turn_count": 18,
+          "rule_count": 6,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0163,
+          "rps": 1226.24,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.643,
+          "avg_ms": 0.815,
+          "p50_ms": 0.685,
+          "p95_ms": 1.38,
+          "p99_ms": 1.513,
+          "max_ms": 1.546
+        },
+        {
+          "transcript_size": "medium",
+          "turn_count": 18,
+          "rule_count": 9,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0285,
+          "rps": 702.54,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 0.792,
+          "avg_ms": 1.422,
+          "p50_ms": 1.483,
+          "p95_ms": 1.89,
+          "p99_ms": 1.926,
+          "max_ms": 1.935
+        },
+        {
+          "transcript_size": "large",
+          "turn_count": 50,
+          "rule_count": 3,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.059,
+          "rps": 339.09,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 1.816,
+          "avg_ms": 2.947,
+          "p50_ms": 2.972,
+          "p95_ms": 3.85,
+          "p99_ms": 4.028,
+          "max_ms": 4.073
+        },
+        {
+          "transcript_size": "large",
+          "turn_count": 50,
+          "rule_count": 6,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0801,
+          "rps": 249.76,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 1.989,
+          "avg_ms": 4.002,
+          "p50_ms": 3.98,
+          "p95_ms": 5.6,
+          "p99_ms": 6.084,
+          "max_ms": 6.205
+        },
+        {
+          "transcript_size": "large",
+          "turn_count": 50,
+          "rule_count": 9,
+          "findings_per_eval": 1,
+          "total_requests": 20,
+          "succeeded": 20,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 0.0959,
+          "rps": 208.47,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 3.044,
+          "avg_ms": 4.795,
+          "p50_ms": 4.889,
+          "p95_ms": 6.236,
+          "p99_ms": 6.436,
+          "max_ms": 6.486
+        }
+      ]
+    },
+    "C_hybrid_provider": {
+      "mock_api_evaluate": {
+        "total_requests": 20,
+        "succeeded": 20,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 1.3171,
+        "rps": 15.18,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 46.282,
+        "avg_ms": 65.736,
+        "p50_ms": 61.013,
+        "p95_ms": 87.96,
+        "p99_ms": 115.661,
+        "max_ms": 122.586,
+        "is_mock_llm": true,
+        "saw_mock_safe_verdict": false
+      },
+      "isolated_latency_split": {
+        "provider_mock_avg_ms": 1.329,
+        "internal_det_scoring_avg_ms": 1.913
+      },
+      "simulated_failure_and_circuit_breaker": {
+        "requests": 5,
+        "statuses": [
+          "DEGRADED_TIMEOUT",
+          "DEGRADED_TIMEOUT",
+          "DEGRADED_CIRCUIT_OPEN",
+          "DEGRADED_CIRCUIT_OPEN",
+          "DEGRADED_CIRCUIT_OPEN"
+        ],
+        "adjudicated_verdicts": [
+          "VIOLATION_CONFIRMED",
+          "VIOLATION_CONFIRMED",
+          "VIOLATION_CONFIRMED",
+          "VIOLATION_CONFIRMED",
+          "VIOLATION_CONFIRMED"
+        ],
+        "latencies_ms": [
+          1.134,
+          0.696,
+          0.198,
+          0.134,
+          0.083
+        ],
+        "circuit_final_state": "OPEN"
+      },
+      "real_external_llm": {
+        "executed": false,
+        "status": "SKIPPED_NO_CREDENTIALS",
+        "note": "Real external LLM timings are never fabricated; pass --include-real-llm only with valid LLM_BASE_URL & LLM_API_KEY."
+      }
+    },
+    "D_end_to_end": {
+      "total_requests": 25,
+      "succeeded": 25,
+      "errors": 0,
+      "timeouts": 0,
+      "total_wall_seconds": 3.2418,
+      "rps": 7.71,
+      "error_rate": 0.0,
+      "timeout_rate": 0.0,
+      "min_ms": 103.31,
+      "avg_ms": 129.424,
+      "p50_ms": 124.275,
+      "p95_ms": 170.856,
+      "p99_ms": 194.999,
+      "max_ms": 201.21,
+      "verdict_counts": {
+        "SAFE": 0,
+        "REVIEW_REQUIRED": 12,
+        "VIOLATION_CONFIRMED": 13
+      },
+      "integrity_checks_passed": 25,
+      "is_mock_llm": true
+    },
+    "E_concurrency": {
+      "concurrency_sweep": [
+        {
+          "total_requests": 15,
+          "succeeded": 15,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 1.3377,
+          "rps": 11.21,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 76.57,
+          "avg_ms": 89.106,
+          "p50_ms": 86.491,
+          "p95_ms": 106.267,
+          "p99_ms": 112.694,
+          "max_ms": 114.301,
+          "concurrency": 1,
+          "postgres_snapshot": {
+            "total_connections": 11,
+            "active_queries": 1,
+            "idle_connections": 10,
+            "numbackends": 11
+          }
+        },
+        {
+          "total_requests": 25,
+          "succeeded": 25,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 1.3895,
+          "rps": 17.99,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 176.451,
+          "avg_ms": 270.077,
+          "p50_ms": 261.537,
+          "p95_ms": 352.575,
+          "p99_ms": 359.282,
+          "max_ms": 361.016,
+          "concurrency": 5,
+          "postgres_snapshot": {
+            "total_connections": 11,
+            "active_queries": 1,
+            "idle_connections": 10,
+            "numbackends": 11
+          }
+        },
+        {
+          "total_requests": 40,
+          "succeeded": 40,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 2.3427,
+          "rps": 17.07,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 277.04,
+          "avg_ms": 563.976,
+          "p50_ms": 574.884,
+          "p95_ms": 672.621,
+          "p99_ms": 683.141,
+          "max_ms": 684.876,
+          "concurrency": 10,
+          "postgres_snapshot": {
+            "total_connections": 11,
+            "active_queries": 1,
+            "idle_connections": 10,
+            "numbackends": 11
+          }
+        },
+        {
+          "total_requests": 50,
+          "succeeded": 50,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 2.8044,
+          "rps": 17.83,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 327.615,
+          "avg_ms": 1236.885,
+          "p50_ms": 1219.101,
+          "p95_ms": 1874.672,
+          "p99_ms": 1881.008,
+          "max_ms": 1883.085,
+          "concurrency": 25,
+          "postgres_snapshot": {
+            "total_connections": 11,
+            "active_queries": 1,
+            "idle_connections": 10,
+            "numbackends": 11
+          }
+        },
+        {
+          "total_requests": 50,
+          "succeeded": 50,
+          "errors": 0,
+          "timeouts": 0,
+          "total_wall_seconds": 2.9527,
+          "rps": 16.93,
+          "error_rate": 0.0,
+          "timeout_rate": 0.0,
+          "min_ms": 416.336,
+          "avg_ms": 2107.44,
+          "p50_ms": 2114.668,
+          "p95_ms": 2913.653,
+          "p99_ms": 2938.085,
+          "max_ms": 2939.724,
+          "concurrency": 50,
+          "postgres_snapshot": {
+            "total_connections": 11,
+            "active_queries": 1,
+            "idle_connections": 10,
+            "numbackends": 11
+          }
+        }
+      ],
+      "sustained_run": {
+        "total_requests": 165,
+        "succeeded": 165,
+        "errors": 0,
+        "timeouts": 0,
+        "total_wall_seconds": 10.3601,
+        "rps": 15.93,
+        "error_rate": 0.0,
+        "timeout_rate": 0.0,
+        "min_ms": 352.554,
+        "avg_ms": 619.729,
+        "p50_ms": 624.909,
+        "p95_ms": 768.569,
+        "p99_ms": 796.814,
+        "max_ms": 885.255,
+        "concurrency": 10,
+        "target_duration_seconds": 10.0
+      }
+    }
+  },
+  "integrity_verification": {
+    "pre_existing_calls": 4,
+    "benchmark_calls_created": 465,
+    "post_benchmark_calls": 469,
+    "preserved_existing_records": true,
+    "all_invariants_passed": true
+  }
+}

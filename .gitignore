@@ -8,8 +8,8 @@ __pycache__/
 venv/
 ENV/
 env/
-build/
-dist/
+/build/
+/dist/
 *.egg-info/
 
 # Testing & coverage
@@ -26,17 +26,17 @@ htmlcov/
 .env.local
 .env.*.local
 
-# Logs & runtime artifacts
-logs/
-reports/
+# Logs & runtime artifacts (anchored so benchmarks/reports/ stays tracked)
+/logs/
+/reports/
 *.log
 *.pid
 *.db
 *.sqlite
 *.sqlite3
 
-# Audio / ML models (never commit large weights)
-models/
+# Audio / ML models (anchored so src/models/ stays tracked)
+/models/
 *.wav
 *.mp3
 *.m4a

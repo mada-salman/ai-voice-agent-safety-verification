@@ -53,6 +53,7 @@ services:
       ALLOW_RAW_TRANSCRIPT_ACCESS: ${ALLOW_RAW_TRANSCRIPT_ACCESS:-false}
       RESTRICTED_ACCESS_TOKEN: ${RESTRICTED_ACCESS_TOKEN:-}
       RUN_MIGRATIONS: "false"
+    command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "${UVICORN_WORKERS:-2}"]
     ports:
       - "${API_PORT:-8000}:8000"
     depends_on:
