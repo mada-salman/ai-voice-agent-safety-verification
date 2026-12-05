@@ -1,0 +1,5 @@
+# Optional dependencies for local speech-to-text audio ingestion (AUDIO_ENABLED=true).
+# Intentionally excluded from requirements.txt and default Docker image builds so the
+# transcript-based safety platform starts and passes tests without large ML weights.
+faster-whisper==1.1.1
+python-multipart==0.0.20

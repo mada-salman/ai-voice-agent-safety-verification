@@ -1,0 +1,49 @@
+# Reproducible benchmark workload configuration for Phase 6 Step 5
+profile_version: "1.0.0"
+
+target_capacity:
+  daily_calls: 100000
+  sustained_avg_rps: 1.1574
+  assumed_5x_peak_rps: 5.787
+
+transcript_sizes:
+  small_turns: 4
+  medium_turns: 18
+  large_turns: 50
+
+scenario_a_ingestion:
+  sequential_requests_per_size: 15
+  concurrent_medium_requests: 30
+  concurrent_clients: 10
+
+scenario_b_deterministic:
+  iterations_per_cell: 20
+  rule_counts:
+    - 3
+    - 6
+    - 9
+
+scenario_c_hybrid_provider:
+  mock_requests: 20
+  simulated_failure_requests: 5
+
+scenario_d_end_to_end:
+  requests: 25
+
+scenario_e_concurrency:
+  concurrency_levels:
+    - 1
+    - 5
+    - 10
+    - 25
+    - 50
+  requests_per_level:
+    "1": 15
+    "5": 25
+    "10": 40
+    "25": 50
+    "50": 50
+  sustained_batch:
+    concurrency: 10
+    duration_seconds: 10.0
+  request_timeout_seconds: 30.0

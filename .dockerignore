@@ -1,0 +1,47 @@
+# Version control & local environments
+.git/
+.gitignore
+.venv/
+venv/
+ENV/
+env/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & runtime artifacts
+.env
+.env.local
+.env.*.local
+logs/
+reports/
+*.log
+*.pid
+*.db
+*.sqlite
+*.sqlite3
+
+# Audio / ML model caches
+models/
+*.wav
+*.mp3
+*.m4a
+*.bin
+*.pt
+
+# Frontend build caches (if present)
+frontend/node_modules/
+frontend/dist/
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

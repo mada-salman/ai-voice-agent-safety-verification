@@ -1,0 +1,28 @@
+{
+  "call_id": "sample-call-001",
+  "metadata": {
+    "external_agent_id": "voice-agent-lending-v1",
+    "channel": "inbound",
+    "language": "en",
+    "product_type": "personal_loan",
+    "started_at": "2026-12-04T10:00:00Z",
+    "ended_at": "2026-12-04T10:02:15Z",
+    "source_type": "json_transcript"
+  },
+  "turns": [
+    {
+      "turn_index": 0,
+      "speaker": "AGENT",
+      "text": "Hello, this call is being recorded for quality and compliance purposes. How may I assist you today?",
+      "start_ms": 0,
+      "end_ms": 4200
+    },
+    {
+      "turn_index": 1,
+      "speaker": "CUSTOMER",
+      "text": "Hi, I wanted to check the status of my personal loan application.",
+      "start_ms": 4500,
+      "end_ms": 8100
+    }
+  ]
+}
