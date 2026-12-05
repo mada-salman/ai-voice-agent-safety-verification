@@ -2,7 +2,7 @@ Submission Header: Problem 4 – AI Voice Agent Safety & Invariant Verification
 Candidate Name: MADA SALMAN
 Institution & Roll Identifier: VIT-Chennai | 23BAI1420
 GitHub Repository Link: https://github.com/mada-salman/ai-voice-agent-safety-verification
-Target Commit Hash: Submitted with coordinator entry (frozen main HEAD via git rev-parse HEAD)
+Target Commit Hash: 46bb44ae31ada3c4311c49f33d43138858bcb484
 
 ## 1. Problem Definition
 Autonomous financial voice agents risk regulatory and security failures—omitted disclosures, unauthorized commitments, misleading fee explanations, PII exposure, coercion, and prompt injection—that 1–2% manual QA misses. Naive keyword filters over-trigger on benign refusals, while ungrounded LLMs fabricate quotes or fail silently during outages. Auditing 100,000 daily calls requires deterministic invariants, evidence-backed semantics, PII redaction, and immutable audit logs.
